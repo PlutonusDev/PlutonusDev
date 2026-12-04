@@ -7,7 +7,6 @@
 **Full-stack developer and software engineer in Cairns, Australia 🌴**
 
 I'm happiest when I'm digging into how something works under the hood and building the tool I wish already existed.<br>
-Lately that's meant compatibility layers and graphics code. Before that it was mostly Discord bots, web apps and the odd browser experiment.<br>
 I'm learning as I go, and I always appreciate it when people who know more than me point out a better way.
 
 <a href="https://twitter.com/PlutonusDev"><img src="https://img.shields.io/badge/Twitter-000000?style=flat-square&logo=x&logoColor=white" alt="Twitter"></a>
