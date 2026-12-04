@@ -2,18 +2,50 @@ name: Update README
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "0 */6 * * *" # every 6 hours
   workflow_dispatch:
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    name: Update this repo's README with recent activity
-    permissions:
-      contents: write
+permissions:
+  contents: write
 
+concurrency:
+  group: update-readme
+  cancel-in-progress: true
+
+jobs:
+  update:
+    name: Refresh recent activity
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: Readme-Workflows/recent-activity@main
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Update activity section
+        run: node .github/scripts/update-activity.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "⚡ Update recent activity"
+          else
+            # GitHub disables scheduled workflows after 60 days without repo activity.
+            # If nothing has been committed in 50 days, push an empty commit to stay alive.
+            last=$(git log -1 --format=%ct)
+            if [ $(( $(date +%s) - last )) -gt $(( 50 * 86400 )) ]; then
+              git commit --allow-empty -m "chore: keep scheduled workflow alive"
+            else
+              echo "Nothing to commit."
+              exit 0
+            fi
+          fi
+          git push
