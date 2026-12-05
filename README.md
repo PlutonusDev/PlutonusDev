@@ -47,8 +47,8 @@ Away from that, I've spent a good amount of time around flight simulation and VA
 - 🟣 Merged PR [#243 graphics: recompile graphics pipelines made from native code](https://github.com/PlutonusDev/OpenEra/pull/243) in [OpenEra](https://github.com/PlutonusDev/OpenEra) <sub>· 4 Dec</sub>
 - 🐛 Opened issue [#242 graphics: apply the register state of graphics pipelines made from nati…](https://github.com/PlutonusDev/OpenEra/issues/242) in [OpenEra](https://github.com/PlutonusDev/OpenEra) <sub>· 4 Dec</sub>
 - 🟣 Merged PR [#241 graphics: recompile compute pipelines made from native code](https://github.com/PlutonusDev/OpenEra/pull/241) in [OpenEra](https://github.com/PlutonusDev/OpenEra) <sub>· 4 Dec</sub>
+- ⬆️ Pushed to `feat/native-pipelines` in [OpenEra](https://github.com/PlutonusDev/OpenEra) <sub>· 4 Dec</sub>
 - 💬 Commented on [#221 graphics: recompile console pipelines made from native code (device slo…](https://github.com/PlutonusDev/OpenEra/issues/221#issuecomment-7404393932) in [OpenEra](https://github.com/PlutonusDev/OpenEra) <sub>· 4 Dec</sub>
-- 🟣 Merged PR [#240 app: add a performance overlay toggled with Shift+F1](https://github.com/PlutonusDev/OpenEra/pull/240) in [OpenEra](https://github.com/PlutonusDev/OpenEra) <sub>· 4 Dec</sub>
 <!--RECENT_ACTIVITY:end-->
 
 <details>
